@@ -107,6 +107,19 @@ for (const dir of ['src', 'app', 'scripts']) {
   }
 }
 
+// Every published case study needs a story with a TL;DR at the top.
+{
+  const studies = read('src/config/v2/caseStudies.ts');
+  const blocks = studies.split(/\n\s*slug: '/).slice(1);
+  for (const block of blocks) {
+    const slug = block.slice(0, block.indexOf("'"));
+    const end = block.search(/\n\s*slug: '/);
+    const body = end === -1 ? block : block.slice(0, end);
+    if (/comingSoon: true|published: false/.test(body)) continue;
+    must(/\btldr: '/.test(body), `case study ${slug} is published without a TL;DR (story.tldr)`);
+  }
+}
+
 if (errors.length) {
   console.error('V2 consistency check failed:');
   errors.forEach((error) => console.error(`- ${error}`));

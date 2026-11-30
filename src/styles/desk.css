@@ -1637,6 +1637,24 @@
   margin: 0 0 0.55rem;
 }
 
+/* One-sentence summary at the top of every case study. */
+.desk-case-tldr {
+  border-left: 2px solid var(--desk-line);
+  color: var(--desk-ink);
+  font-family: var(--font-geist), system-ui, sans-serif;
+  font-size: 0.95rem;
+  letter-spacing: -0.01em;
+  line-height: 1.5;
+  margin: 1.25rem 0 0.25rem;
+  max-width: 42rem;
+  padding-left: 1rem;
+}
+
+.desk-case-tldr .desk-case-label {
+  display: block;
+  margin-bottom: 0.3rem;
+}
+
 .desk-case-facts {
   display: grid;
   gap: 1rem 1.5rem;
@@ -1711,8 +1729,7 @@
 
 .desk-case-points > li {
   display: grid;
-  gap: 0.35rem 1.25rem;
-  grid-template-columns: 2.5rem minmax(0, 1fr);
+  gap: 0.35rem;
 }
 
 .desk-case-block {

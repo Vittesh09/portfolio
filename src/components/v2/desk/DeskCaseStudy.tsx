@@ -179,7 +179,6 @@ function Moments({ story }: { story: CaseStory }) {
       <div className="desk-case-moments">
         {story.moments.map((moment) => (
           <article key={moment.label} className="desk-case-moment">
-            <p className="desk-case-label">{moment.label}</p>
             <h3 className="desk-case-subheading">{moment.title}</h3>
             <p className="desk-case-copy">{moment.body}</p>
             <div className="desk-case-moment-media">
@@ -234,11 +233,8 @@ function StoryBody({ story }: { story: CaseStory }) {
           {story.problemTitle}
         </h2>
         <ol className="desk-case-points">
-          {story.problemPoints.map((point, index) => (
+          {story.problemPoints.map((point) => (
             <li key={point.title}>
-              <span className="desk-case-label" aria-hidden="true">
-                {String(index + 1).padStart(2, '0')}
-              </span>
               <div>
                 <h3 className="desk-case-subheading">{point.title}</h3>
                 <p className="desk-case-copy">{point.body}</p>
@@ -282,7 +278,6 @@ function StoryBody({ story }: { story: CaseStory }) {
             <ol className="desk-case-questions">
               {story.questions.map((item) => (
                 <li key={item.index}>
-                  <p className="desk-case-label">{item.index}</p>
                   <p className="desk-case-pull">{item.body}</p>
                   {item.answer ? <p className="desk-case-copy desk-case-answer">{item.answer}</p> : null}
                 </li>
@@ -292,7 +287,6 @@ function StoryBody({ story }: { story: CaseStory }) {
           {story.ideaNote ? <p className="desk-case-note">{story.ideaNote}</p> : null}
           {story.plan ? (
             <article className="desk-case-block">
-              <p className="desk-case-label">{story.plan.label}</p>
               <h3 className="desk-case-subheading">{story.plan.title}</h3>
               <p className="desk-case-copy">{story.plan.body}</p>
               <DeskCaseMedia src={story.plan.image.src} alt={story.plan.image.alt} wide />
@@ -343,11 +337,8 @@ function StoryBody({ story }: { story: CaseStory }) {
           {story.resultsTitle || 'Reflection'}
         </h2>
         <ol className="desk-case-points">
-          {story.results.map((item, index) => (
+          {story.results.map((item) => (
             <li key={item.title}>
-              <span className="desk-case-label" aria-hidden="true">
-                {String(index + 1).padStart(2, '0')}
-              </span>
               <div>
                 <h3 className="desk-case-subheading">{item.title}</h3>
                 <p className="desk-case-copy">{item.body}</p>
@@ -409,9 +400,15 @@ export function DeskCaseStudy({
         </p>
 
         <header className="desk-case-hero">
-          {story ? <p className="desk-case-label">{story.eyebrow}</p> : null}
           <h1 className="desk-case-title">{project.title}</h1>
           <p className="desk-case-lede">{story ? story.lede : project.outcomeLine}</p>
+
+          {story ? (
+            <p className="desk-case-tldr">
+              <span className="desk-case-label">TL;DR</span>
+              {story.tldr}
+            </p>
+          ) : null}
 
           {project.heroVideo ? (
             <DeskCaseVideo

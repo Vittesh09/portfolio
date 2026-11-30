@@ -5,6 +5,8 @@ const unconfirmedMethod = 'TODO: [FILL: baseline and method for this metric]';
 export type CaseStory = {
   eyebrow: string;
   lede: string;
+  /** Required one-sentence summary at the top of every case study. No invented numbers. */
+  tldr: string;
   support: string;
   /** Let the opening paragraphs use the full story column. */
   supportWide?: boolean;
@@ -167,6 +169,7 @@ export const projects: Project[] = [
       eyebrow: 'Case study · Enterprise UX · Fleet management',
       hideCaptions: true,
       lede: 'Modernising an established enterprise platform across fleet visibility, driver analytics, reporting and camera management.',
+      tldr: 'As the sole designer, I modernised a dated fleet platform, adding a camera experience from scratch, scalable dashboards and deeper reporting.',
       support:
         'The Fleet Management Platform is a web application for logistics and transportation teams, particularly trucking and commercial vehicle operations. It brings together vehicle tracking, driver analytics, maps, reporting, user administration and camera management.\n\nThe product was established, but its interface had become dated. The business started a redesign to modernise the experience, improve existing functionality and add new capabilities. I joined midway, became the sole designer during my involvement, and owned design execution across seven product areas.',
       facts: [
@@ -402,6 +405,7 @@ export const projects: Project[] = [
     story: {
       eyebrow: 'Case study · Experience design · VR',
       lede: 'An immersive walk through a future city, and a platform that captures, analyses, and visualises how people respond.',
+      tldr: 'As the sole designer, I designed a VR walk through a city that was not built yet, and the platform that captured how participants felt through EEG and check-ins.',
       supportWide: true,
       support:
         'A future city had to be walked before it was built. The VR session opened its key places and captured the response.\n\nI was the sole designer on the project, responsible for shaping the experience end to end. I worked closely with the product, engineering, and research teams, owning design decisions across both the immersive VR experience and the supporting analytics platform.',
