@@ -1,0 +1,8 @@
+# Cloudflare Pages redirects (replaces the old Apache .htaccess rules).
+# www → vittesh.com is a Cloudflare Redirect Rule, since this file only sees paths.
+/sitemap                     /sitemap.xml                        301
+/sitemap/                    /sitemap.xml                        301
+/workbench                   /classic/workbench/                 301
+/workbench/                  /classic/workbench/                 301
+/work-pages/virtual-humans   /legacy/work-pages/virtual-humans/  301
+/work-pages/virtual-humans/  /legacy/work-pages/virtual-humans/  301

@@ -36,10 +36,6 @@ function isAccepted(response: Response, result: ProviderResult) {
   return true;
 }
 
-function isJsonResponse(response: Response) {
-  return (response.headers.get('content-type') || '').toLowerCase().includes('application/json');
-}
-
 async function postJson(url: string, body: Record<string, unknown>) {
   const response = await fetch(url, {
     method: 'POST',
@@ -67,9 +63,6 @@ async function tryPostJson(url: string, body: Record<string, unknown>) {
 }
 
 async function sendContactMessage({ name, email, message }: ContactPayload) {
-  const php = await tryPostJson('/contact.php', { name, email, message });
-  if (php && isJsonResponse(php.response) && isAccepted(php.response, php.result)) return;
-
   if (ACCESS_KEY) {
     const web3 = await tryPostJson('https://api.web3forms.com/submit', {
       access_key: ACCESS_KEY,
@@ -102,7 +95,7 @@ async function sendContactMessage({ name, email, message }: ContactPayload) {
     throw activate;
   }
   throw new Error(
-    formsubmit?.result.message || php?.result.message || 'Something went wrong. Please try again.'
+    formsubmit?.result.message || 'Something went wrong. Please try again.'
   );
 }
 
