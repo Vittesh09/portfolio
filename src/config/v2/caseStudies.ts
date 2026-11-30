@@ -8,6 +8,8 @@ export type CaseStory = {
   support: string;
   /** Let the opening paragraphs use the full story column. */
   supportWide?: boolean;
+  /** Show screens without the caption line under each one. */
+  hideCaptions?: boolean;
   facts: { label: string; value: string }[];
   problemTitle: string;
   problemPoints: { title: string; body: string }[];
@@ -17,7 +19,8 @@ export type CaseStory = {
   ideaTitle: string;
   ideaFlow: string[];
   idea: string;
-  questions: { index: string; body: string }[];
+  /** Questions asked; `answer` adds what was heard, shown under each one. */
+  questions: { index: string; body: string; answer?: string }[];
   ideaNote: string;
   /** Planning image, shown before the designed screens. */
   plan?: { label: string; title: string; body: string; image: { src: string; alt: string } };
@@ -37,6 +40,8 @@ export type CaseStory = {
   }[];
   redesignClose: string;
   systemTitle: string;
+  /** Heading above `kit`; defaults to "UI kit". */
+  kitTitle?: string;
   kit: string;
   iconsTitle: string;
   icons: string;
@@ -103,210 +108,247 @@ export const projects: Project[] = [
 {
     slug: 'fleet-track',
     index: '02',
-    comingSoon: true,
-    title: 'Fleet Track management',
-    seoTitle: 'Fleet Track management: one workspace for fleet events | Vittesh Sinha',
-    cardTitle: 'Fleet Track management',
+    comingSoon: false,
+    title: 'Redesigning an enterprise fleet management platform',
+    seoTitle: 'Redesigning an enterprise fleet management platform | Vittesh Sinha',
+    cardTitle: 'Redesigning an enterprise fleet management platform',
     domain: 'Logistics',
     summary:
-      'I redesigned the FleetTrack dashboard so a fleet manager can find a problem, see why it happened, and close it in one workspace.',
+      'I modernised an established fleet management platform across dashboards, driver analytics, tracking, reporting and camera management.',
     company: 'LB Technology',
     cardRole: 'Senior Product Designer',
-    outcomeLine: 'A management dashboard\nto maintain the whole fleet.',
+    outcomeLine: 'One platform for fleet visibility,\nreporting and camera operations.',
     outcomeEvidence: [],
-    tags: ['Fleet', 'Dashboard', 'Telematics'],
-    industry: 'Fleet logistics',
+    tags: ['Fleet', 'Enterprise', 'Telematics'],
+    industry: 'Fleet management / logistics / transportation',
     client: 'Fleet operators',
-    customers: 'Fleet managers',
+    customers: 'Fleet managers and administrators',
     challenge:
-      'A fleet manager starts from the fleet, not from a single truck.',
-    role: 'Senior Product Designer',
+      'Bring many operational workflows into one application without losing clarity.',
+    role: 'Senior Product Designer · sole designer',
     platforms: 'Web',
     year: '2025',
     metrics: [
-      { label: 'Who it is for', value: 'Manager' },
-      { label: 'Timeline', value: '4+ mo' },
-      { label: 'What I redesigned', value: 'Dashboard' }
+      { label: 'Role', value: 'Sole designer' },
+      { label: 'Timeline', value: '6–7 mo' },
+      { label: 'Product areas', value: '7' }
     ],
     problem: [
-      'The morning totals and the live fleet were separate screens.',
-      'An event was a row in a report, not a point on the route where it happened.',
-      'Checking a vehicle meant gathering speed, the limit, and the camera from different places.',
-      'A question the manager asked once could not be kept on the dashboard for the next morning.'
+      'The platform was established, but its interface had become dated.',
+      'Maps, analytics, tables, video timelines and settings each needed their own patterns.',
+      'Navigation and visual language had to stay recognisable across every module.'
     ],
     goal: [
-      'Show the fleet before the vehicle.',
-      'Put the event on the route, next to speed and the posted limit.',
-      'Let the manager compose the dashboard, and turn a report into a tile they keep.'
+      'Modernise the overall experience.',
+      'Improve existing functionality.',
+      'Expand the platform with new capabilities, including camera management.'
     ],
     process: [
       {
-        title: 'The fleet comes first',
-        body: 'The first view is the whole operation: who is driving, who is idle, and where the exceptions are. A single truck is what the manager opens next, not where they start.'
+        title: 'Understand the product',
+        body: 'Requirements came from the product and business teams. I ran stakeholder interviews to understand how the platform was used and where it slowed people down.'
       },
       {
-        title: 'The event sits on the route',
-        body: 'A harsh stop is more useful when the manager can see where on the trip it happened, next to the speed and the posted limit, with the camera one step away.'
+        title: 'Design and review',
+        body: 'I designed the screens, presented them to stakeholders, and refined them through regular review cycles.'
       },
       {
-        title: 'The dashboard is composed',
-        body: 'Safety, fuel, maintenance, and asset status are widgets the manager can add or remove. A report they build can be drawn as a chart and published back onto that screen.'
+        title: 'Hand off and implement',
+        body: 'Accepted designs went to developers, and I supported them through implementation.'
       }
     ],
     solution: [
-      'A morning dashboard of safety, fuel, maintenance, and asset widgets.',
-      'A live map of who is driving and who is idle.',
-      'A trip that pins events on the route, and a vehicle panel that can close the review.',
-      'Reports that can be shared and published back as dashboard tiles.'
+      'Fleet dashboard and driver analytics.',
+      'Vehicle tracking and route heat maps.',
+      'Reports and user management.',
+      'Camera management: monitoring, video history, event details and configuration.'
     ],
     story: {
-      eyebrow: 'Case study · Enterprise product design · Fleet telematics',
-      lede: 'One workspace where a fleet manager can find a problem, see why it happened, and close it.',
+      eyebrow: 'Case study · Enterprise UX · Fleet management',
+      hideCaptions: true,
+      lede: 'Modernising an established enterprise platform across fleet visibility, driver analytics, reporting and camera management.',
       support:
-        'I redesigned the FleetTrack dashboard to connect fleet visibility, vehicle context, events and actions in one experience.',
+        'The Fleet Management Platform is a web application for logistics and transportation teams, particularly trucking and commercial vehicle operations. It brings together vehicle tracking, driver analytics, maps, reporting, user administration and camera management.\n\nThe product was established, but its interface had become dated. The business started a redesign to modernise the experience, improve existing functionality and add new capabilities. I joined midway, became the sole designer during my involvement, and owned design execution across seven product areas.',
       facts: [
-        { label: 'Role', value: 'Senior Product Designer' },
-        { label: 'Scope', value: 'Dashboard redesign: fleet, vehicle, trip, event, and action' },
-        { label: 'Timeline', value: '4 months · 2025' }
+        { label: 'Role', value: 'Senior Product Designer · sole designer during my involvement' },
+        { label: 'Team', value: 'Product and business teams, developers, stakeholders' },
+        { label: 'Timeline', value: '6–7 months · joined midway' }
       ],
-      problemTitle: 'The data existed. The experience was fragmented.',
+      problemTitle: 'What users were struggling with',
       problemPoints: [
         {
-          title: 'Information was scattered',
-          body: 'Fleet status, trips, events, reports and supporting information appeared in different parts of the experience.'
+          title: 'An outdated interface that was hard to use',
+          body: 'The product had grown dated, and the whole tool was hard to use. The redesign set out to bring it up to a modern standard in both look and interaction.'
         },
         {
-          title: 'Context was disconnected',
-          body: 'A manager often had to connect information from multiple views to understand what had happened.'
+          title: 'Dashboards that did not scale',
+          body: 'The dashboards were not designed to grow with more vehicles, data and widgets. Everything in the redesign had to scale cleanly as fleets and needs grew.'
         },
         {
-          title: 'The interface had grown complex',
-          body: 'The existing product needed a cleaner, more consistent experience as the amount of information and functionality increased.'
+          title: 'No way to see what was happening on the road',
+          body: 'There was no camera capability. Users could not see what was happening with their drivers and vehicles, and events were not captured. This feature had to be built from scratch.'
+        },
+        {
+          title: 'Reports that did very little',
+          body: 'Reporting was minimally implemented, with few operations users could perform on their data. It needed real grouping, filtering, calculations and ways to reuse the results.'
         }
       ],
-      problemClose: 'The redesign was about connecting context, not adding more data.',
-      ideaTitle: 'From screens to a connected workflow',
-      ideaFlow: ['Fleet', 'Vehicle', 'Trip', 'Event', 'Action'],
-      idea: 'Instead of treating the dashboard as a collection of separate screens, I designed the experience around how a fleet manager moves from an overview to a specific vehicle, then to an event, its context, and the next action. Vehicle and trip both sit inside Locate, so the five levels show up as four moments: see, locate, understand, and act.',
+      problemClose: 'The redesign had to modernise what existed and add what was missing.',
+      ideaTitle: 'Understanding the product before designing',
+      ideaFlow: ['Requirements', 'Stakeholder interviews', 'Pain points', 'Design', 'Review', 'Handoff'],
+      idea: 'Requirements came to me from the product and business teams. Before designing, I ran stakeholder interviews to understand how the platform was used day to day, where it fell short and what they expected from the redesign. These are the questions I asked, and what I heard.',
       questions: [
-        { index: '01', body: 'What needs my attention?' },
-        { index: '02', body: 'What happened, and where?' },
-        { index: '03', body: 'What should I do next?' }
+        {
+          index: '01',
+          body: 'What makes the current tool hard to use?',
+          answer: 'It looks and feels dated. Screens are crowded, every module behaves a little differently, and simple tasks take too many steps.'
+        },
+        {
+          index: '02',
+          body: 'What happens to the dashboard as your fleet grows?',
+          answer: 'It gets cluttered and slow to read. There is no good way to choose what to see, so more vehicles and data just mean more noise.'
+        },
+        {
+          index: '03',
+          body: 'How do you find out what happened on the road today?',
+          answer: 'We often cannot. There are no cameras in the product, so events and driver behaviour reach us late, if at all.'
+        },
+        {
+          index: '04',
+          body: 'What do you need from reports that you cannot do today?',
+          answer: 'Group and filter the data, run calculations, and keep useful reports close at hand instead of rebuilding them every time.'
+        }
       ],
       ideaNote:
-        'I worked with the business analyst, project manager, developers and product leadership to understand the issues being raised by customers and translate them into product and UX decisions.',
-      redesignTitle: 'One workflow, four moments',
+        'Four priorities came out of the interviews: a modern, easier interface, dashboards built to scale, a camera experience built from the ground up, and reports that do real work. Regular stakeholder reviews then tested each design against them.',
+      redesignTitle: 'Designing across the fleet management ecosystem',
       moments: [
         {
-          label: '01 / See',
-          title: 'Start with the fleet',
-          body: 'The dashboard brings key operational information into one starting point and lets managers shape what they need to see.',
+          label: '01 / Dashboard & analytics',
+          title: 'Fleet dashboard and driver analytics',
+          body: 'The dashboard is built from cards, so it can grow with the fleet. These are the cards used to show fleet and driver data, and any custom report can become a new card, with a chosen graph type and a live preview before it is published.',
           image: {
-            src: asset('fleet-dashboard.png'),
-            alt: 'Dashboard with safety, fuel, maintenance and asset widgets, and the panel for adding a widget.'
-          }
+            src: asset('fleet-chart-efficiency.webp'),
+            alt: 'Vehicle efficiency comparison across ICE, hybrid and EV.'
+          },
+          pair: [
+            { src: asset('fleet-chart-efficiency.webp'), alt: 'Vehicle efficiency comparison across ICE, hybrid and EV.' },
+            { src: asset('fleet-chart-consumption.webp'), alt: 'Weekly fuel and energy consumption trend.' },
+            { src: asset('fleet-chart-charge.webp'), alt: 'EV state of charge across the day.' },
+            { src: asset('fleet-report-tile.webp'), alt: 'Creating a dashboard card from a custom report.' }
+          ]
         },
         {
-          label: '02 / Locate',
-          title: 'Find the vehicle',
-          body: 'Fleet status and location are connected so the manager can move from an overview to a specific vehicle without losing context.',
+          label: '02 / Tracking',
+          title: 'Vehicle tracking and route heat maps',
+          body: 'The tracking experience brings geographical information and vehicle movement into the platform. I also designed route-based heat maps, including their configuration and interactions.',
           image: {
             src: asset('fleet-map-overview.jpg'),
-            alt: 'FleetTrack map overview for a selected vehicle, with trips listed beside the route.'
+            alt: 'Map overview for a selected vehicle, with its trips listed beside the route.'
           }
         },
         {
-          label: '03 / Understand',
-          title: 'Put the event in context',
-          body: 'Events become meaningful when they are connected to the trip, route and surrounding vehicle information.',
+          label: '03 / Reports',
+          title: 'Reports and user management',
+          body: 'Reports moved from a minimal feature to a working tool, with grouping, sub-grouping, filters and calculations such as sum, average, min and max. User management supports administration in a multi-user environment.',
           image: {
-            src: asset('fleet-trip.jpg'),
-            alt: 'Trip details with events listed and pinned along the route.'
+            src: asset('fleet-report-custom.webp'),
+            alt: 'Custom report grouped by asset and fuelling date, with the calculations menu open.'
           }
         },
         {
-          label: '04 / Act',
-          title: 'Take action from the same place',
-          body: 'The vehicle panel brings the relevant information and available actions together, reducing the need to jump between tools.',
+          label: '04 / Camera events',
+          title: 'Monitoring camera events',
+          body: 'Camera management did not exist before. It was based on an established camera-management reference product, which I adapted to the platform’s conventions while adding new requirements. Events appear on the map and in a filterable list in the same workspace, so what happened and where is answered on one screen.',
           image: {
-            src: asset('fleet-vehicle.png'),
-            alt: 'Vehicle panel with speed, the posted limit, camera and mark as resolved.'
+            src: asset('fleet-camera-events.webp'),
+            alt: 'Camera events on a map, with an event popover and a filterable event table below.'
           }
+        },
+        {
+          label: '05 / Video & events',
+          title: 'Finding footage and reviewing it in context',
+          body: 'Users pick a camera, choose a date and move through recordings on a timeline with events marked on it, then play or download the clip. Opening an event brings the video together with the driver, vehicle, location and event data, so an incident is reviewed in one view.',
+          image: {
+            src: asset('fleet-camera-playback.webp'),
+            alt: 'Video playback with a camera list, date and lens filters, a recording timeline, the player and an event list.'
+          },
+          also: [
+            { src: asset('fleet-camera-event.webp'), alt: 'Event details with split road-facing and driver-facing video, a location map and event data.' }
+          ]
+        },
+        {
+          label: '06 / Configuration',
+          title: 'Managing devices and settings',
+          body: 'Configuration brings device preferences, recording settings and event detection together, and settings can be applied to several cameras at once. The camera list gives each device quick actions, and every device has a health view that flags problems before footage is needed.',
+          image: {
+            src: asset('fleet-camera-settings.webp'),
+            alt: 'Camera settings for video recording, with capture toggles, setup by camera model and 14 cameras selected.'
+          },
+          pair: [
+            { src: asset('fleet-camera-list.webp'), alt: 'Camera list with status, model and actions such as live view, voice call and configuration.' },
+            { src: asset('fleet-camera-device.webp'), alt: 'Device overview with signal, groups and a health check flagging a GPS issue.' }
+          ]
         }
       ],
-      redesignClose: 'See it → locate it → understand it → act',
-      systemTitle: 'A shared language for FleetTrack.',
-      kit: 'A reusable kit, extended from the existing FleetTrack brand.',
-      iconsTitle: 'Vehicle iconography',
+      redesignClose: 'Monitor devices → retrieve recordings → review events → manage configuration',
+      systemTitle: 'Design considerations across the platform',
+      kitTitle: 'Consistency',
+      kit: 'Stakeholders described modules that each worked differently. A consistent interface language mattered, but consistency did not mean forcing every module into the same layout.',
+      iconsTitle: 'Patterns that fit the job',
       icons:
-        'One icon language so vehicle types stay recognisable across lists, maps and vehicle views.',
-      scaleTitle: 'One system, different fleet needs',
-      scaleShared: ['Fleet', 'Vehicle', 'Trip', 'Event', 'Action'],
-      scaleFlexible: ['Widgets', 'Reports', 'Operational views'],
+        'The platform is information dense. Maps, tables, dashboards, video timelines and configuration screens each used patterns suited to their function, while navigation and interaction conventions stayed recognisable throughout.',
+      scaleTitle: 'Collaboration and development',
+      scaleShared: [],
+      scaleFlexible: ['Product & business teams', 'Stakeholders', 'Developers'],
       scale:
-        'Different fleet operators may care about different information, but the core interaction model stays consistent. The dashboard can adapt without creating a different product for every fleet.',
-      resultsTitle: 'The result',
+        'As the sole designer during my involvement, I worked closely with the product and business teams, stakeholders and developers. Designs went through regular reviews, and once accepted they moved into development.',
+      resultsTitle: 'Outcomes',
       results: [
         {
-          title: 'One workflow',
-          body: 'An event now sits with its trip, route, and vehicle context, instead of a row with no place attached.'
+          title: 'Implemented',
+          body: 'All designs within my scope went through development and were implemented.'
         },
         {
-          title: 'One dashboard',
-          body: 'Safety, fuel, maintenance, and asset status share a starting screen, instead of a separate report for each question.'
+          title: 'Accepted',
+          body: 'The work received client acceptance and positive stakeholder feedback throughout delivery.'
         },
         {
-          title: 'A report that stays',
-          body: 'A report the manager built can stay on the dashboard as a tile for the next morning.'
+          title: 'My takeaway',
+          body: 'Enterprise UX is not about presenting more information. It is about structuring complex capabilities so they stay understandable, consistent and usable across a whole product.'
         }
       ],
-      honesty:
-        "There was no analytics baseline for this project, so I'm not claiming performance numbers. The notes above are changes in the product. Proposals I'd track next, not results: time from alert to resolution, the share of events closed in the panel, and how often widgets are configured.",
+      honesty: ''
     },
 
     outcomes: [
-      'Safety, fuel, maintenance, and asset status are on one dashboard, instead of a separate report for each question.',
-      'An event is on the route, with speed and the limit, instead of a row with no place attached.',
-      'A report the manager built can stay on the dashboard as a tile for the next morning.'
+      'All designs within my scope were implemented.',
+      'The work received client acceptance and positive stakeholder feedback.',
+      'Camera monitoring, video history, event details and configuration now sit inside the fleet platform.'
     ],
     measurementNote:
-      'These are changes in the product. I do not have a counted before-and-after for time saved, events caught, or fuel reduced, so none is stated here.',
+      'No usage metrics were available for this project, so none are stated here.',
     image: asset('fleet-card.webp'),
     cardImages: [
       asset('fleet-card.webp'),
       asset('fleet-cameras-device.webp'),
       asset('fleet-thumb-video.jpg')
     ],
-    imageAlt: 'FleetTrack collage showing the live map, cameras, geozone and event list.',
+    imageAlt: 'Fleet platform collage showing the live map, cameras and event list.',
     images: [
-      {
-        src: asset('fleet-map.jpg'),
-        alt: 'FleetTrack map showing which vehicles are driving and which are idle'
-      },
-      {
-        src: asset('fleet-dashboard.png'),
-        alt: 'Fleet manager dashboard with safety, fuel, maintenance, and asset widgets'
-      },
-      {
-        src: asset('fleet-trip.jpg'),
-        alt: 'Trip route with safety events pinned along the drive'
-      },
-      {
-        src: asset('fleet-vehicle.png'),
-        alt: 'Vehicle panel with speed, posted limit, camera, and mark resolved'
-      },
-      {
-        src: asset('fleet-report.png'),
-        alt: 'Custom report filtered by event type so it can become a dashboard tile'
-      }
+      { src: asset('fleet-report-tile.webp'), alt: 'Creating a dashboard card from a custom report' },
+      { src: asset('fleet-map-overview.jpg'), alt: 'Map overview for a selected vehicle with its trips' },
+      { src: asset('fleet-report-custom.webp'), alt: 'Custom report with grouping and calculations' },
+      { src: asset('fleet-camera-playback.webp'), alt: 'Camera video history with timeline and player' },
+      { src: asset('fleet-camera-settings.webp'), alt: 'Camera settings applied to several cameras' }
     ]
   },
 {
     slug: 'vr-eeg-analytics',
     index: '01',
-    title: 'Future City VR + EEG',
-    seoTitle: 'Future City VR + EEG: analytics | Vittesh Sinha',
-    cardTitle: "Future City VR + EEG: walk the city before it's built",
+    title: 'Designing a VR city walk and its EEG analytics platform',
+    seoTitle: 'Designing a VR city walk and its EEG analytics platform | Vittesh Sinha',
+    cardTitle: 'Designing a VR city walk and its EEG analytics platform',
     domain: 'VR',
     summary:
       'I was the sole designer, shaping the immersive VR experience and the analytics platform end to end. A future city had to be walked before it was built.',
@@ -574,7 +616,7 @@ export const projects: Project[] = [
     index: '03',
     comingSoon: true,
     published: false,
-    title: 'Redesigning a Global B2B Product Configurator',
+    title: 'Redesigning a global B2B product configurator',
     summary: 'Modernising legacy configuration software for an international market.',
     company: 'TODO: [FILL: case 03 company]',
     cardRole: 'Senior Product Designer',

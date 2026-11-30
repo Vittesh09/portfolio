@@ -15,6 +15,7 @@ Employers:
 - Cult.fit
 
 Case studies:
-- Future City VR + EEG
+- Redesigning an enterprise fleet management platform
+- Designing a VR city walk and its EEG analytics platform
 
 This file is a snapshot for crawlers. The live generator is src/config/v2/agentDocuments.ts.

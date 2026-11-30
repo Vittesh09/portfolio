@@ -6,7 +6,8 @@ Email: hello@vittesh.com
 Years: 7
 
 Case studies:
-- Future City VR + EEG: https://vittesh.com/work/vr-eeg-analytics/
+- Redesigning an enterprise fleet management platform: https://vittesh.com/work/fleet-track/
+- Designing a VR city walk and its EEG analytics platform: https://vittesh.com/work/vr-eeg-analytics/
 
 Machine-readable profile: https://vittesh.com/machine/
 Full markdown: https://vittesh.com/machine.md

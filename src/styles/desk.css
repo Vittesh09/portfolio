@@ -1747,6 +1747,19 @@
   padding: 0;
 }
 
+/* Studies can show screens without caption lines. */
+.desk-case[data-captions='off'] .desk-case-caption {
+  display: none;
+}
+
+/* What was heard, under an interview question. */
+.desk-case-answer {
+  border-left: 2px solid var(--desk-line);
+  color: var(--desk-muted);
+  margin-top: 0.6rem;
+  padding-left: 0.9rem;
+}
+
 .desk-case-moments {
   display: grid;
   gap: 3rem;
@@ -1762,6 +1775,27 @@
   display: grid;
   gap: 1rem;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Screens in the story share one width, a little narrower than the copy, so
+   single screens and pairs line up on both edges. The hero keeps the full column. */
+.desk-case-section .desk-case-figure,
+.desk-case-moment-media {
+  max-width: 36rem;
+}
+
+/* Paired screens get the same frame, so their tops, bottoms and captions align. */
+.desk-case-pair .desk-case-media {
+  align-items: center;
+  aspect-ratio: 16 / 10;
+  display: flex;
+  justify-content: center;
+}
+
+.desk-case-pair .desk-case-media-img {
+  height: 100%;
+  object-fit: contain;
+  width: 100%;
 }
 
 .desk-case-split {

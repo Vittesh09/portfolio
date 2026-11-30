@@ -39,9 +39,10 @@ function pending(value) {
 export function collectFacts() {
   const profile = read('src/config/v2/profile.ts');
   const studies = read('src/config/v2/caseStudies.ts');
-  const titles = grabTitles(studies).filter((title) =>
-    ['Future City VR + EEG', 'FleetTrack'].includes(title)
-  );
+  // Published case studies, as { slug, title } pairs in page order.
+  const titles = [...studies.matchAll(/slug: '([^']+)',([\s\S]*?)\n    title: '([^']+)'/g)]
+    .filter((match) => !/comingSoon: true|published: false/.test(match[2]))
+    .map((match) => ({ slug: match[1], title: match[3] }));
   const profileBlock = /export const profile = \{([\s\S]*?)\n\} as const/.exec(profile)?.[1] ?? '';
 
   return {
@@ -77,10 +78,7 @@ export function buildAgentDocs(facts) {
     '',
     'Case studies:',
     ...facts.caseTitles.map(
-      (title) =>
-        `- ${title}: ${facts.siteUrl}${facts.v2Base}/work/${
-          title === 'Future City VR + EEG' ? 'vr-eeg-analytics' : 'fleet-track'
-        }/`
+      (study) => `- ${study.title}: ${facts.siteUrl}${facts.v2Base}/work/${study.slug}/`
     ),
     '',
     `Machine-readable profile: ${facts.siteUrl}${facts.v2Base}/machine/`,
@@ -118,7 +116,7 @@ if (process.argv[1] && process.argv[1].endsWith('sync-v2-agent-docs.mjs')) {
       ...facts.employers.map((name) => `- ${name}`),
       '',
       'Case studies:',
-      ...facts.caseTitles.map((title) => `- ${title}`),
+      ...facts.caseTitles.map((study) => `- ${study.title}`),
       '',
       recordNote,
       ''
@@ -136,7 +134,7 @@ if (process.argv[1] && process.argv[1].endsWith('sync-v2-agent-docs.mjs')) {
         yearsExperience: facts.yearsExperience,
         location: facts.locationLine,
         employers: facts.employers,
-        caseStudies: facts.caseTitles,
+        caseStudies: facts.caseTitles.map((study) => study.title),
         links: {
           home: `${facts.siteUrl}/`,
           machine: `${facts.siteUrl}${facts.v2Base}/machine/`,

@@ -183,6 +183,10 @@ function Moments({ story }: { story: CaseStory }) {
             <h3 className="desk-case-subheading">{moment.title}</h3>
             <p className="desk-case-copy">{moment.body}</p>
             <div className="desk-case-moment-media">
+              {/* A lead screen that isn't part of the pair sits above it. */}
+              {moment.pair && !moment.video && !moment.pair.some((shot) => shot.src === moment.image.src) ? (
+                <DeskCaseMedia src={moment.image.src} alt={moment.image.alt} wide />
+              ) : null}
               {moment.pair ? (
                 <div className="desk-case-pair">
                   {moment.pair.map((shot) => (
@@ -280,6 +284,7 @@ function StoryBody({ story }: { story: CaseStory }) {
                 <li key={item.index}>
                   <p className="desk-case-label">{item.index}</p>
                   <p className="desk-case-pull">{item.body}</p>
+                  {item.answer ? <p className="desk-case-copy desk-case-answer">{item.answer}</p> : null}
                 </li>
               ))}
             </ol>
@@ -307,7 +312,7 @@ function StoryBody({ story }: { story: CaseStory }) {
           <div className="desk-case-split">
             {story.kit ? (
               <div>
-                <h3 className="desk-case-subheading">UI kit</h3>
+                <h3 className="desk-case-subheading">{story.kitTitle || 'UI kit'}</h3>
                 <p className="desk-case-copy">{story.kit}</p>
               </div>
             ) : null}
@@ -398,7 +403,7 @@ export function DeskCaseStudy({
 
   return (
     <>
-      <article className="desk-frame desk-case">
+      <article className="desk-frame desk-case" data-captions={story?.hideCaptions ? 'off' : undefined}>
         <p className="desk-case-back">
           <Link href="/">← Back</Link>
         </p>

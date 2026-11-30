@@ -35,7 +35,7 @@ must(facts.title === 'Senior Product Designer', 'Current title is not Senior Pro
 must(json.name === facts.name, 'machine.json name mismatch');
 must(json.yearsExperience === facts.yearsExperience, 'machine.json years mismatch');
 must(json.employers.join('|') === facts.employers.join('|'), 'machine.json employers mismatch');
-facts.caseTitles.forEach((title) => {
+facts.caseTitles.forEach(({ title }) => {
   must(llms.includes(title), `llms.txt missing case ${title}`);
   must(json.caseStudies.includes(title), `machine.json missing case ${title}`);
 });
